@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pratyusha Singh | .NET Software Engineer, Noida</title><meta name="description" content="Portfolio of Pratyusha Singh, a .NET software engineer in Noida working with C#, ASP.NET Core, Web API, microservices and SQL Server."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column of form-like fact boxes, then selected work, a dated work history and skills as label/value rows. */
+:root {
+  --bg: #EEF1F4;
+  --surface: #F8FAFB;
+  --fg: #121A26;
+  --muted: #4E5D77;
+  --rule: #C9D2DD;
+  --accent: #2442E0;
+  --accent-soft: #E1E6FC;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E141D; --surface: #151D29; --fg: #E6EBF2; --muted: #9AA8BD;
+    --rule: #2A3647; --accent: #8EA2FF; --accent-soft: #1D2742; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E141D; --surface: #151D29; --fg: #E6EBF2; --muted: #9AA8BD;
+  --rule: #2A3647; --accent: #8EA2FF; --accent-soft: #1D2742; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 56px;
+}
+.wrap { max-width: 920px; margin-inline: auto; display: flex; flex-direction: column; gap: 56px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Header */
+header { display: flex; flex-direction: column; gap: 20px; }
+h1 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 9vw, 4.75rem);
+  line-height: 1; letter-spacing: -0.03em; margin: 0; text-wrap: balance;
+}
+.role { font-family: var(--font-display); font-size: clamp(1.1rem, 3vw, 1.4rem); font-weight: 500; margin: 0; color: var(--accent); text-wrap: balance; }
+.lede { max-width: 62ch; margin: 0; font-size: 1.0625rem; }
+
+.facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 8px;
+}
+.fact { background: var(--surface); padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fact .v { font-weight: 500; overflow-wrap: anywhere; }
+.fact .v.mono { font-family: var(--font-mono); font-size: 0.9rem; }
+.copyrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.copy {
+  font: 500 12px var(--font-mono); letter-spacing: 0.04em; color: var(--accent); background: var(--accent-soft);
+  border: 0; padding: 4px 9px; cursor: pointer;
+}
+.copy:hover { text-decoration: underline; }
+
+/* Sections */
+section { display: flex; flex-direction: column; gap: 22px; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.sechead { display: flex; flex-direction: column; gap: 6px; border-top: 2px solid var(--fg); padding-top: 14px; }
+
+.work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.work article { background: var(--surface); border: 1px solid var(--rule); padding: 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.work h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0; letter-spacing: -0.01em; }
+.work p { margin: 0; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tag { font-family: var(--font-mono); font-size: 12px; padding: 2px 8px; border: 1px solid var(--rule); color: var(--fg); }
+
+/* Work history */
+.job { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 28px; padding-block: 22px; border-bottom: 1px solid var(--rule); }
+.job:first-of-type { padding-top: 0; }
+.job .when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); line-height: 1.5; }
+.job h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0; letter-spacing: -0.01em; }
+.job .co { color: var(--muted); margin: 0 0 10px; }
+.job h4 { font-size: 0.95rem; margin: 16px 0 6px; font-weight: 600; }
+.job ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 6px; }
+.job li { max-width: 68ch; }
+.job li::marker { color: var(--accent); }
+
+/* Skills */
+.skills { border: 1px solid var(--rule); background: var(--surface); }
+.skill { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+.skill:last-child { border-bottom: 0; }
+.skill .items { overflow-wrap: anywhere; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.box { background: var(--surface); border: 1px solid var(--rule); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.box strong { font-family: var(--font-display); font-size: 1.05rem; }
+.box span.m { color: var(--muted); }
+
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (max-width: 640px) {
+  .job { grid-template-columns: minmax(0, 1fr); }
+  .skill { grid-template-columns: minmax(0, 1fr); }
+  body { padding-block: 28px 40px; }
+  .wrap { gap: 44px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="label">Portfolio</span>
+    <h1>Pratyusha Singh</h1>
+    <p class="role">Software Engineer &mdash; .NET Core, Web API, Microservices &amp; SQL Server</p>
+    <p class="lede">I build enterprise applications in C#, ASP.NET Core (.NET 10), Web API and SQL Server. At the moment I work on modules of a multi-tenant microservices ERP for customs EDI and logistics. My background includes SQL performance tuning, legacy migrations and OCR-based automation.</p>
+
+    <div class="facts">
+      <div class="fact"><span class="label">Experience</span><span class="v">4+ years <span style="color:var(--muted);font-weight:400">(incl. trainee period)</span></span></div>
+      <div class="fact"><span class="label">Based in</span><span class="v">Sector 62, Noida</span></div>
+      <div class="fact"><span class="label">Domain</span><span class="v">Customs EDI (ICEGATE), Shipping Bill / Bill of Entry, GST</span></div>
+      <div class="fact">
+        <span class="label">Email</span>
+        <div class="copyrow"><span class="v mono" id="email">pratyushasingh78ee@gmail.com</span><button class="copy" type="button" data-target="email">Copy</button></div>
+      </div>
+      <div class="fact"><span class="label">Resume</span><a class="v mono" href="https://drive.google.com/file/d/1fBQ7emixw_-v4Dac-Re0u1hOwgbwSr3V/view?usp=drivesdk" target="_blank" rel="noopener">Download resume (PDF)</a></div>
+      <div class="fact"><span class="label">LinkedIn</span><a class="v mono" href="https://linkedin.com/in/pratyushasingh78ee" target="_blank" rel="noopener">linkedin.com/in/pratyushasingh78ee</a></div>
+      <div class="fact"><span class="label">GitHub</span><a class="v mono" href="https://github.com/pratyushasingh78ee" target="_blank" rel="noopener">github.com/pratyushasingh78ee</a></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="work-h">
+    <div class="sechead"><span class="label">Selected work</span><h2 id="work-h">What I have built</h2></div>
+    <div class="work">
+      <article>
+        <h3>Orbis One: customs EDI module</h3>
+        <p>Part of a multi-tenant microservices platform made of separate ASP.NET Core Web APIs for EDI, Operations, Masters, Accounts, Reports and Access Management, behind an MVC web front end. I implemented Shipping Bill, Bill of Entry, IGM/EGM, amendments and bulk entry, including generation and validation of ICEGATE XML filings and acknowledgement status tracking.</p>
+        <div class="tags"><span class="tag">ASP.NET Core</span><span class="tag">JWT</span><span class="tag">Swagger/OpenAPI</span><span class="tag">ICEGATE XML</span></div>
+      </article>
+      <article>
+        <h3>Shipping Bill calculations in SQL Server</h3>
+        <p>Rebuilt legacy calculations for invoice value, FOB, commission and job-work notifications as stored procedures called through Dapper, and fixed calculation bugs carried over from the old system.</p>
+        <div class="tags"><span class="tag">T-SQL</span><span class="tag">Dapper</span><span class="tag">Stored procedures</span></div>
+      </article>
+      <article>
+        <h3>OCR-based AWB scanning</h3>
+        <p>A scanning module for AWB PDFs with JSON-based extraction and validation, backend APIs and a camera-based workflow over HTTPS. It reduced manual data entry.</p>
+        <div class="tags"><span class="tag">OCR</span><span class="tag">REST APIs</span><span class="tag">JSON</span></div>
+      </article>
+      <article>
+        <h3>Legacy migrations</h3>
+        <p>Moved several enterprise applications from ASP.NET Web Forms to ASP.NET MVC, and moved GST, shipment and billing logic out of application code and DataSets into SQL Server stored procedures and functions. Added indexing, query and schema tuning for high-volume transactional systems.</p>
+        <div class="tags"><span class="tag">ASP.NET MVC</span><span class="tag">SQL tuning</span><span class="tag">GST</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="exp-h">
+    <div class="sechead"><span class="label">Work history</span><h2 id="exp-h">Experience</h2></div>
+    <div>
+      <div class="job">
+        <div class="when">June 2024 &ndash; Present<br>Noida</div>
+        <div>
+          <h3>Software Engineer</h3>
+          <p class="co">Hans Infomatic Pvt. Ltd.</p>
+          <h4>Orbis One: customs brokerage &amp; logistics ERP (ASP.NET Core / .NET 10)</h4>
+          <ul>
+            <li>Built modules of a multi-tenant microservices platform behind an MVC web front end.</li>
+            <li>Implemented the Customs EDI module (Shipping Bill, Bill of Entry, IGM/EGM, amendments, bulk entry) with ICEGATE XML generation, validation and acknowledgement tracking.</li>
+            <li>Rebuilt legacy Shipping Bill calculations in SQL Server stored procedures via Dapper.</li>
+            <li>Implemented JWT bearer authentication with token refresh and tenant-aware service-to-service calls, and documented the APIs with Swagger/OpenAPI.</li>
+            <li>Ported legacy pages to ASP.NET Core MVC using jQuery, AJAX and DataTables, and built checklist reports with Excel export.</li>
+          </ul>
+          <h4>Enterprise systems: WiseDO, WiseGSA, WiseTrax, CMS, Store Management System</h4>
+          <ul>
+            <li>Migrated multiple applications from Web Forms to MVC and moved billing and shipment logic into stored procedures and functions.</li>
+            <li>Tuned SQL for high-volume transactional systems.</li>
+            <li>Built the OCR-based AWB scanning module.</li>
+          </ul>
+          <h4>Wise Yellow Van (mobile integration)</h4>
+          <ul><li>Built secure RESTful APIs and database operations to connect a mobile application with backend workflows.</li></ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">June 2023 &ndash; March 2024<br>Lucknow</div>
+        <div>
+          <h3>Software Engineer</h3>
+          <p class="co">Omninet Technologies Pvt. Ltd.</p>
+          <h4>Uttar Pradesh Pharmacy Council Portal</h4>
+          <ul><li>Enhanced a government portal for pharmacist registration and renewal using ASP.NET MVC and SQL Server, optimizing queries and backend workflows to improve responsiveness.</li></ul>
+          <h4>Atal Bhujal Yojana &amp; Ground Water Department application</h4>
+          <ul>
+            <li>Developed groundwater management modules with ASP.NET MVC and SQL Server stored procedures, handling large datasets.</li>
+            <li>Improved page load times by about 30% using AJAX and asynchronous JavaScript.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Oct 2022 &ndash; May 2023<br>Noida</div>
+        <div>
+          <h3>Project Trainee</h3>
+          <p class="co">HardShell Technologies Pvt. Ltd.</p>
+          <ul>
+            <li><strong>e-STEM:</strong> migrated a legacy ASPX application to ASP.NET MVC, working on backend modules, database integration and UI.</li>
+            <li><strong>BLS International Services:</strong> built responsive UI components in Angular 14, integrated backend APIs and worked on MySQL database design.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <div class="sechead"><span class="label">Toolbox</span><h2 id="skills-h">Technical skills</h2></div>
+    <div class="skills">
+      <div class="skill"><span class="label">Languages</span><span class="items">C#, SQL (T-SQL), JavaScript, TypeScript</span></div>
+      <div class="skill"><span class="label">Backend</span><span class="items">ASP.NET Core (.NET 10), Web API, Microservices, REST APIs, JWT Authentication, Dapper, Entity Framework Core, ADO.NET, ASP.NET MVC, Web Forms, Swagger/OpenAPI</span></div>
+      <div class="skill"><span class="label">Databases</span><span class="items">SQL Server (stored procedures, functions, indexing, query tuning), MySQL</span></div>
+      <div class="skill"><span class="label">Frontend</span><span class="items">HTML5, CSS3, jQuery, AJAX, DataTables, Angular</span></div>
+      <div class="skill"><span class="label">Tools</span><span class="items">Git, Visual Studio, VS Code, Postman</span></div>
+      <div class="skill"><span class="label">Domain</span><span class="items">Customs EDI (ICEGATE), Shipping Bill / Bill of Entry, Logistics ERP, GST</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="edu-h">
+    <div class="sechead"><span class="label">Background</span><h2 id="edu-h">Education &amp; certifications</h2></div>
+    <div class="two">
+      <div class="box">
+        <strong>B.Tech, Electrical Engineering (Hons.)</strong>
+        <span class="m">Ashoka Institute of Technology &amp; Management, Varanasi</span>
+        <span class="m">2020 &middot; 81.60%</span>
+      </div>
+      <div class="box">
+        <strong>HackerRank Certified C# Skill</strong>
+        <span class="m">HackerRank, May 2024</span>
+        <span class="m">Credential ID 41AE3EFB5AFF</span>
+      </div>
+      <div class="box">
+        <strong>ASP.NET Core, MVC, Web API, C# and SQL Server</strong>
+        <span class="m">Training at Chetu India Pvt. Ltd., Noida, March &ndash; August 2022</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>Pratyusha Singh &middot; Sector 62, Noida</footer>
+</div>
+
+<script>
+(function () {
+  function selectText(el) {
+    try {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    } catch (e) {}
+  }
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.dataset.target);
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+      var fail = function () { selectText(el); btn.textContent = 'Selected'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+      try {
+        navigator.clipboard.writeText(el.textContent.trim()).then(done, fail);
+      } catch (e) { fail(); }
+    });
+  });
+})();
+</script>
+</body></html>
